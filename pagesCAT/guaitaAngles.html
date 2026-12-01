@@ -12,7 +12,7 @@
 <link rel="icon" type="image/svg+xml" href="../icones/favicon.svg">
 <title>guaitaAngles</title>
 <!--
-  guaitaAngles v0.6 — Verbs en anglès, peça a peça (formes verbals per a nens i nenes de 12 anys)
+  guaitaAngles v0.6.1 — Verbs en anglès, peça a peça (formes verbals per a nens i nenes de 12 anys)
   Suite Guaita Apps
   Copyright (C) 2026 SBS BiM Consulting, Jordi Subirós
   SPDX-License-Identifier: AGPL-3.0-only
@@ -216,7 +216,7 @@ header .stars{margin-left:0}header .sp{flex:1}
 <body>
 <header>
   <svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3" fill="#2563eb"/><rect x="17" y="3" width="12" height="12" rx="3" fill="#ea580c"/><rect x="3" y="17" width="12" height="12" rx="3" fill="#e11d48"/><rect x="17" y="17" width="12" height="12" rx="3" fill="#059669"/></svg>
-  <div><h1>guaitaAngles <small class="ver">v0.6</small></h1><div class="sub">Verbs en anglès, peça a peça</div></div>
+  <div><h1>guaitaAngles <small class="ver">v0.6.1</small></h1><div class="sub">Verbs en anglès, peça a peça</div></div>
   <span class="sp"></span>
   <button class="hbtn" id="instBtn" hidden>Instal·la</button>
   <button class="hbtn" id="szBtn" aria-label="Mida del text i dels botons">Aa</button>
@@ -318,7 +318,7 @@ header .stars{margin-left:0}header .sp{flex:1}
       </div>
       <div class="card muted">
         <h3 style="color:var(--ink)">Quant a</h3>
-        <p>guaitaAngles v0.6 · Suite Guaita Apps<br>© 2026 SBS BiM Consulting, Jordi Subirós<br>Llicència AGPL-3.0-only · <a href="https://github.com/subi2/guaitaAngles" target="_blank" rel="noopener" style="color:inherit">Codi font</a></p>
+        <p>guaitaAngles v0.6.1 · Suite Guaita Apps<br>© 2026 SBS BiM Consulting, Jordi Subirós<br>Llicència AGPL-3.0-only · <a href="https://github.com/subi2/guaitaAngles" target="_blank" rel="noopener" style="color:inherit">Codi font</a></p>
         <p>Anglès britànic (have got). La veu és la del mateix dispositiu i no s'envia res a cap servidor. El progrés es desa només en aquest navegador.</p>
       </div>
     </div>
@@ -329,6 +329,10 @@ header .stars{margin-left:0}header .sp{flex:1}
         <label>Mida de la pantalla <select id="oSize"><option value="s">S · petita</option><option value="m">M · mitjana</option><option value="l">L · gran</option></select></label>
         <label><input type="checkbox" id="oNq"> Negative question (Don't you play?) a Conjuga i als exercicis</label>
         <label><input type="checkbox" id="oSlow"> Veu lenta</label>
+        <label>Veu <select id="oVoice"></select></label>
+        <label>To de la veu <select id="oPitch"><option value="low">Més greu</option><option value="normal">Normal</option><option value="high">Més agut</option></select></label>
+        <div class="stagebar"><button class="btn alt" data-vtest>Prova la veu</button></div>
+        <p class="muted">A l'iPad pots baixar veus millors a Configuració → Accessibilitat → Contingut parlat → Veus → Anglès: tria'n una de «Millorada» o «Premium».</p>
         <label>Fonètica <select id="oPh"><option value="cat">A la catalana</option><option value="ipa">IPA</option><option value="both">Totes dues</option><option value="none">Cap</option></select></label>
         <label>Verbs irregulars <select id="oIrr"><option value="0">Segons els nivells actius</option><option value="1">Llista nivell 1</option><option value="2">Llista nivell 2</option><option value="3">Llista completa</option></select></label>
         <p class="muted">Les formes llargues o curtes es canvien amb l'interruptor «Formes» de cada pantalla.</p>
@@ -720,15 +724,19 @@ const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 
 /* ================= VEU ================= */
 const HAS_TTS='speechSynthesis' in window;
+function enVoices(){try{return speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang))}catch(e){return[]}}
+function vScore(v){const n=(v.name+' '+v.voiceURI).toLowerCase();let s=0;if(/en[-_]gb/i.test(v.lang))s+=3;else if(/en[-_](au|ie|za|us)/i.test(v.lang))s+=1;if(/premium|enhanced|millorad|siri|neural|natural/.test(n))s+=6;if(/compact/.test(n))s-=3;if(/daniel|serena|kate|arthur|martha|oliver|stephanie|libby|sonia|ryan/.test(n))s+=2;if(/fred|ralph|bad|bells|boing|bubbles|cellos|zarvox|whisper|trinoids|organ|albert|junior|kathy|agnes|bruce|princess/.test(n))s-=8;return s}
+function bestVoice(){const vs=enVoices();if(!vs.length)return null;if(O.voice){const m=vs.find(v=>v.voiceURI===O.voice);if(m)return m}return vs.slice().sort((a,b)=>vScore(b)-vScore(a))[0]}
+const PIT={low:.85,normal:1,high:1.15};
+function setVoice(u){u.lang='en-GB';const vo=bestVoice();if(vo){u.voice=vo;u.lang=vo.lang}u.pitch=PIT[O.pitch]||1;u.rate=O.slow?.7:.95}
 function say(txt,cb){
  if(!txt)return;
  if(!HAS_TTS){toast('Aquest navegador no té veu.');return}
- try{const s=speechSynthesis;if(!cb){stopRead(true);s.cancel()}const u=new SpeechSynthesisUtterance(txt);u.lang='en-GB';
-  const vs=s.getVoices();const vo=vs.find(x=>/en[-_]GB/i.test(x.lang))||vs.find(x=>/^en/i.test(x.lang));if(vo)u.voice=vo;
-  u.rate=O.slow?.7:.95;if(cb){u.onend=cb;u.onerror=()=>stopRead()}s.speak(u)}catch(e){toast('No s\'ha pogut reproduir la veu.')}}
+ try{const s=speechSynthesis;if(!cb){stopRead(true);s.cancel()}const u=new SpeechSynthesisUtterance(txt);setVoice(u);
+  if(cb){u.onend=cb;u.onerror=()=>stopRead()}s.speak(u)}catch(e){toast('No s\'ha pogut reproduir la veu.')}}
 let RQ=null,RSEL=null,RTAP=null,RTOK=0,RF=true;
 const RBOX='#verbList,#conjList,#tbl,#llList',rItems=box=>[...box.querySelectorAll('[data-rs]')];
-function speakRaw(txt,cb){try{const s=speechSynthesis,u=new SpeechSynthesisUtterance(txt);u.lang='en-GB';const vs=s.getVoices(),vo=vs.find(x=>/en[-_]GB/i.test(x.lang))||vs.find(x=>/^en/i.test(x.lang));if(vo)u.voice=vo;u.rate=O.slow?.7:.95;u.onend=cb;u.onerror=e=>{if(e&&e.error&&!/interrupted|canceled/.test(e.error))cb()};s.speak(u)}catch(e){toast('No s\'ha pogut reproduir la veu.')}}
+function speakRaw(txt,cb){try{const s=speechSynthesis,u=new SpeechSynthesisUtterance(txt);setVoice(u);u.onend=cb;u.onerror=e=>{if(e&&e.error&&!/interrupted|canceled/.test(e.error))cb()};s.speak(u)}catch(e){toast('No s\'ha pogut reproduir la veu.')}}
 function rUI(){const bar=$('#rbar'),box=(RQ&&RQ.box)||(RSEL&&RSEL.box)||(RTAP&&RTAP.closest(RBOX));const show=!!(RQ||RSEL||RTAP)&&box&&box.isConnected&&box.offsetParent!==null;bar.hidden=!show;if(!show)return;
  bar.querySelectorAll('[data-rc=prev],[data-rc=pause],[data-rc=next],[data-rc=stop]').forEach(b=>b.hidden=!RQ);
  const p=bar.querySelector('[data-rc=pause]');p.textContent=RQ&&RQ.paused?'▶ Continua':'⏸ Pausa';bar.querySelector('[data-rc=follow]').setAttribute('aria-pressed',RF)}
@@ -947,11 +955,12 @@ function renderTips(){
  ].join('')}
 
 /* ================= OPCIONS ================= */
+function fillVoices(){const el=$('#oVoice');if(!el)return;const vs=enVoices().slice().sort((a,b)=>vScore(b)-vScore(a)),cur=bestVoice();el.innerHTML=vs.length?vs.map(v=>'<option value="'+esc(v.voiceURI)+'"'+(cur&&cur.voiceURI===v.voiceURI?' selected':'')+'>'+esc(v.name+' ('+v.lang+')')+'</option>').join(''):'<option>Sense veus angleses</option>'}
 function renderOpts(){
  let h='';[1,2,3].forEach(l=>{h+='<div class="lvl">Nivell '+l+'</div>'+TENSES.filter(t=>t.lvl===l).map(t=>'<label><input type="checkbox" data-ot="'+t.id+'"'+(O.t.includes(t.id)?' checked':'')+'> '+esc(t.n)+' <span class="muted">· '+esc(t.ca)+'</span></label>').join('')});
  $('#tenseOpts').innerHTML=h;
  $('#exOpts').innerHTML=Object.entries(EXT).map(([k,n])=>'<label><input type="checkbox" data-oe="'+k+'"'+(O.ex.includes(k)?' checked':'')+'> '+n+'</label>').join('');
- $('#oAuto').checked=O.auto;$('#oSlow').checked=O.slow;$('#oNq').checked=!!O.nq;$('#oSize').value=O.size;$('#oPh').value=O.ph;$('#oIrr').value=O.irr;$('#stats').innerHTML=statsHTML()}
+ $('#oAuto').checked=O.auto;$('#oSlow').checked=O.slow;fillVoices();$('#oPitch').value=O.pitch||'normal';$('#oNq').checked=!!O.nq;$('#oSize').value=O.size;$('#oPh').value=O.ph;$('#oIrr').value=O.irr;$('#stats').innerHTML=statsHTML()}
 
 /* ================= NAVEGACIÓ I ESDEVENIMENTS ================= */
 /* ===== LLISTA (llista de l'escola) ===== */
@@ -1021,6 +1030,7 @@ document.addEventListener('click',e=>{
  const t=e.target.closest('button,a');if(!t)return;
  if(t.dataset.say){const rw=t.closest('[data-rs]');if(rw&&rw.closest(RBOX)){RTAP=rw;RSEL=null;rUI()}say(t.dataset.say);return}
  if(t.dataset.rc){rCtl(t.dataset.rc);return}
+ if(t.dataset.vtest!==undefined){say('She goes to school. Yesterday she went to the park.');return}
  if(t.dataset.align!==undefined){O.align=!O.align;save();if(curV()==='conjuga')renderConj();else renderFrases();return}
  if(t.dataset.contr!==undefined){O.contr=!O.contr;save();const v=curV();if(v==='frases')renderFrases();else if(v==='conjuga')renderConj();else if(v==='exercicis'){if(EX&&EX.q&&EX.i<10)EX.q=makeQ(EX.only,EX.q.seed);renderEx()}syncSw();return}
  if(t.dataset.time!==undefined){O.time=!O.time;save();renderFrases();return}
@@ -1058,6 +1068,8 @@ document.addEventListener('change',e=>{
  if(t.id==='oIrr'){O.irr=t.value;save();return}
  if(t.id==='conjVerb'){CJ=t.value;renderConj();return}
  if(t.id==='oSlow'){O.slow=t.checked;save();return}
+ if(t.id==='oVoice'){O.voice=t.value;save();say('She goes to school. Yesterday she went to the park.');return}
+ if(t.id==='oPitch'){O.pitch=t.value;save();say('She goes to school. Yesterday she went to the park.');return}
  if(t.id==='oNq'){O.nq=t.checked;save();return}
  if(t.id==='oSize'){setSize(t.value);return}
 });
@@ -1072,7 +1084,7 @@ document.addEventListener('input',e=>{if(e.target.id==='vSearch'){VQ=e.target.va
  cb.addEventListener('pointerdown',on);['pointerup','pointercancel','blur'].forEach(ev=>addEventListener(ev,off));
  cb.addEventListener('contextmenu',e=>e.preventDefault());cb.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')on(e)});cb.addEventListener('keyup',off)}
 setSize(O.size);window.__booted=1;
-if(HAS_TTS)try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
+if(HAS_TTS)try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{if(curV()==='opcions')fillVoices()}}catch(e){}
 route();
 /* ===== PWA, instal·lació i ajuda ===== */
 const SECURE=/^https?:$/.test(location.protocol);
