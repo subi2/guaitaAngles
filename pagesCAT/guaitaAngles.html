@@ -12,7 +12,7 @@
 <link rel="icon" type="image/svg+xml" href="../icones/favicon.svg">
 <title>guaitaAngles</title>
 <!--
-  guaitaAngles v0.5 — Verbs en anglès, peça a peça (formes verbals per a nens i nenes de 12 anys)
+  guaitaAngles v0.6 — Verbs en anglès, peça a peça (formes verbals per a nens i nenes de 12 anys)
   Suite Guaita Apps
   Copyright (C) 2026 SBS BiM Consulting, Jordi Subirós
   SPDX-License-Identifier: AGPL-3.0-only
@@ -171,6 +171,14 @@ body.tr .ca{visibility:visible}
 .stage .ca{font-size:clamp(13px,1.7vw,17px);height:1.4em;line-height:1.4em;color:var(--sunink);opacity:.85}
 .ex button .ca{text-align:left;font-weight:600}
 html,body{overscroll-behavior-x:none;touch-action:pan-y}.chips{touch-action:pan-x pan-y}
+.llg{margin-bottom:16px}.llg h3{margin:0 0 2px}.llg .tip{margin:0 0 10px;font-weight:700}
+.llr{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:20px;font-weight:800}
+.llr .b{flex:1 1 40%}.llr .p{flex:1 1 40%;color:var(--cv)}.llr .ar{color:var(--mut);font-weight:700}
+.llr.reading{background:color-mix(in srgb,var(--sun) 35%,transparent);border-radius:10px}
+.llr button{min-height:40px;min-width:40px;border-radius:999px;border:0;background:var(--bg);display:grid;place-items:center}.llr svg{width:22px;height:22px}
+.llfc{min-height:170px;display:grid;place-items:center;text-align:center;border-radius:20px;background:var(--card);padding:18px;margin:8px 0}
+.llfc .w{font-size:clamp(34px,7vw,56px);font-weight:900}.llfc .w2{font-size:clamp(34px,7vw,56px);font-weight:900;color:var(--cv)}
+.llin{font-size:24px;font-weight:800;min-height:56px;width:min(360px,100%);border-radius:14px;border:3px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 14px}
 #rbar{position:fixed;left:100px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:5;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;background:var(--bar);color:#fff;border-radius:18px;padding:8px;box-shadow:0 6px 18px #0005;-webkit-user-select:none;user-select:none}
 #rbar button{min-height:40px;border:0;border-radius:12px;padding:4px 12px;background:#ffffff22;color:#fff;font-weight:800;font-size:14px}
 #rbar button[aria-pressed=true]{background:var(--sun);color:var(--sunink)}
@@ -208,7 +216,7 @@ header .stars{margin-left:0}header .sp{flex:1}
 <body>
 <header>
   <svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3" fill="#2563eb"/><rect x="17" y="3" width="12" height="12" rx="3" fill="#ea580c"/><rect x="3" y="17" width="12" height="12" rx="3" fill="#e11d48"/><rect x="17" y="17" width="12" height="12" rx="3" fill="#059669"/></svg>
-  <div><h1>guaitaAngles <small class="ver">v0.5</small></h1><div class="sub">Verbs en anglès, peça a peça</div></div>
+  <div><h1>guaitaAngles <small class="ver">v0.6</small></h1><div class="sub">Verbs en anglès, peça a peça</div></div>
   <span class="sp"></span>
   <button class="hbtn" id="instBtn" hidden>Instal·la</button>
   <button class="hbtn" id="szBtn" aria-label="Mida del text i dels botons">Aa</button>
@@ -290,6 +298,9 @@ header .stars{margin-left:0}header .sp{flex:1}
 </div></section>
 
 <!-- OPCIONS -->
+<!-- LLISTA -->
+<section id="v-llista" class="view" hidden><div class="wrap band"><div id="llBox"></div></div></section>
+
 <section id="v-opcions" class="view" hidden><div class="wrap band">
   <h2>Opcions</h2>
   <div class="grid2">
@@ -307,7 +318,7 @@ header .stars{margin-left:0}header .sp{flex:1}
       </div>
       <div class="card muted">
         <h3 style="color:var(--ink)">Quant a</h3>
-        <p>guaitaAngles v0.5 · Suite Guaita Apps<br>© 2026 SBS BiM Consulting, Jordi Subirós<br>Llicència AGPL-3.0-only · <a href="https://github.com/subi2/guaitaAngles" target="_blank" rel="noopener" style="color:inherit">Codi font</a></p>
+        <p>guaitaAngles v0.6 · Suite Guaita Apps<br>© 2026 SBS BiM Consulting, Jordi Subirós<br>Llicència AGPL-3.0-only · <a href="https://github.com/subi2/guaitaAngles" target="_blank" rel="noopener" style="color:inherit">Codi font</a></p>
         <p>Anglès britànic (have got). La veu és la del mateix dispositiu i no s'envia res a cap servidor. El progrés es desa només en aquest navegador.</p>
       </div>
     </div>
@@ -342,6 +353,7 @@ header .stars{margin-left:0}header .sp{flex:1}
   <a href="#exercicis" data-v="exercicis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>Exercicis</a>
   <a href="#verbs" data-v="verbs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="5" width="12" height="15" rx="2"/><path d="M9 3h10a2 2 0 0 1 2 2v13"/></svg>Verbs</a>
   <a href="#trucs" data-v="trucs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Trucs</a>
+  <a href="#llista" data-v="llista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6.5l1 1 2-2M3.5 12.5l1 1 2-2M3.5 18.5l1 1 2-2"/></svg>Llista</a>
   <a href="#opcions" data-v="opcions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.4"/><circle cx="10" cy="17" r="2.4"/></svg>Opcions</a>
 </nav>
 <div class="toast" id="toast" role="status"></div>
@@ -715,7 +727,7 @@ function say(txt,cb){
   const vs=s.getVoices();const vo=vs.find(x=>/en[-_]GB/i.test(x.lang))||vs.find(x=>/^en/i.test(x.lang));if(vo)u.voice=vo;
   u.rate=O.slow?.7:.95;if(cb){u.onend=cb;u.onerror=()=>stopRead()}s.speak(u)}catch(e){toast('No s\'ha pogut reproduir la veu.')}}
 let RQ=null,RSEL=null,RTAP=null,RTOK=0,RF=true;
-const RBOX='#verbList,#conjList,#tbl',rItems=box=>[...box.querySelectorAll('[data-rs]')];
+const RBOX='#verbList,#conjList,#tbl,#llList',rItems=box=>[...box.querySelectorAll('[data-rs]')];
 function speakRaw(txt,cb){try{const s=speechSynthesis,u=new SpeechSynthesisUtterance(txt);u.lang='en-GB';const vs=s.getVoices(),vo=vs.find(x=>/en[-_]GB/i.test(x.lang))||vs.find(x=>/^en/i.test(x.lang));if(vo)u.voice=vo;u.rate=O.slow?.7:.95;u.onend=cb;u.onerror=e=>{if(e&&e.error&&!/interrupted|canceled/.test(e.error))cb()};s.speak(u)}catch(e){toast('No s\'ha pogut reproduir la veu.')}}
 function rUI(){const bar=$('#rbar'),box=(RQ&&RQ.box)||(RSEL&&RSEL.box)||(RTAP&&RTAP.closest(RBOX));const show=!!(RQ||RSEL||RTAP)&&box&&box.isConnected&&box.offsetParent!==null;bar.hidden=!show;if(!show)return;
  bar.querySelectorAll('[data-rc=prev],[data-rc=pause],[data-rc=next],[data-rc=stop]').forEach(b=>b.hidden=!RQ);
@@ -942,12 +954,67 @@ function renderOpts(){
  $('#oAuto').checked=O.auto;$('#oSlow').checked=O.slow;$('#oNq').checked=!!O.nq;$('#oSize').value=O.size;$('#oPh').value=O.ph;$('#oIrr').value=O.irr;$('#stats').innerHTML=statsHTML()}
 
 /* ================= NAVEGACIÓ I ESDEVENIMENTS ================= */
-const VIEWS=['frases','conjuga','exercicis','verbs','trucs','opcions'];
+/* ===== LLISTA (llista de l'escola) ===== */
+const LLG=[
+ {id:'igual',n:'No canvien',tip:'Són iguals: el passat és idèntic a la forma base.',v:[['beat','beat'],['cost','cost'],['cut','cut'],['hit','hit'],['hurt','hurt']]},
+ {id:'ought',n:'-ought / -aught',tip:'Acaben en -ought o -aught; el «gh» no es pronuncia.',v:[['bring','brought'],['buy','bought'],['catch','caught'],['fight','fought']]},
+ {id:'t',n:'Acaben en -t',tip:'El passat s\'acaba en -t.',v:[['build','built'],['feel','felt'],['keep','kept']]},
+ {id:'ew',n:'Fan -ew',tip:'Quatre verbs que acaben en -ew: blew, drew, flew, grew.',v:[['blow','blew'],['draw','drew'],['fly','flew'],['grow','grew']]},
+ {id:'ia',n:'De i a a',tip:'La vocal canvia de i a a: begin → began.',v:[['begin','began'],['drink','drank'],['give','gave']]},
+ {id:'o',n:'Surt una o',tip:'El passat porta una o: broke, chose, drove, forgot, got.',v:[['break','broke'],['choose','chose'],['drive','drove'],['forget','forgot'],['get','got']]},
+ {id:'vocal',n:'Canvia la vocal',tip:'Canvia la vocal i prou; són pocs de cada tipus, cal repassar-los.',v:[['become','became'],['come','came'],['eat','ate'],['fall','fell'],['bite','bit'],['hide','hid'],['hang','hung'],['find','found'],['hold','held'],['hear','heard']]},
+ {id:'rar',n:'Molt diferents',tip:'No segueixen cap regla: cal aprendre-los de memòria.',v:[['be','was/were'],['do','did'],['go','went'],['have','had']]}];
+const LLN={1:{n:'Nivell 1',g:LLG}};
+let LLV=1,LL={tab:'study',mode:null,i:0,res:[],q:null,done:false,pick:null};
+const llAll=()=>{const o=[];LLN[LLV].g.forEach(g=>g.v.forEach(([b,p])=>o.push({b,p,g:g.id})));return o};
+const llGrp=id=>LLN[LLV].g.find(g=>g.id===id);
+const llAcc=p=>p.split('/').map(x=>x.trim());
+function llPick(n){const a=llAll(),S=(typeof ST!=='undefined'&&ST.ll)||{};const w=a.map(x=>{const z=S[x.b];return 1+(z?Math.max(0,z.n-z.ok)*2:0)}),out=[];
+ const pool=a.map((x,i)=>i);while(out.length<Math.min(n,a.length)){let tot=0;pool.forEach(i=>tot+=w[i]);let r=Math.random()*tot,k=0;for(;k<pool.length;k++){r-=w[pool[k]];if(r<=0)break}k=Math.min(k,pool.length-1);out.push(a[pool[k]]);pool.splice(k,1)}return out}
+function llShuf(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function llQ(v,mode){const a=llAll();
+ if(mode==='tria'){const reg=v.b.replace(/e$/,'')+(/e$/.test(v.b)?'d':'ed');const others=llShuf(a.filter(x=>x.b!==v.b&&!llAcc(v.p).includes(x.p)).map(x=>x.p)).filter((x,i,r)=>r.indexOf(x)===i);
+  const opts=llShuf([...new Set([llAcc(v.p)[0],reg,others[0],others[1]])].slice(0,4));if(!opts.includes(llAcc(v.p)[0]))opts[0]=llAcc(v.p)[0];
+  return{v,mode,ask:'Quin és el past simple de <b>'+esc(v.b)+'</b>?',opts:llShuf(opts),ok:llAcc(v.p)[0]}}
+ if(mode==='grup'){const gs=LLN[LLV].g,ok=llGrp(v.g).n,opts=llShuf([ok,...llShuf(gs.filter(g=>g.id!==v.g).map(g=>g.n)).slice(0,3)]);
+  return{v,mode,ask:'A quin grup pertany <b>'+esc(v.b)+' → '+esc(v.p)+'</b>?',opts,ok}}
+ return{v,mode,ask:mode==='escriu'?'Escriu el past simple de <b>'+esc(v.b)+'</b>':'Quin és el past simple de <b>'+esc(v.b)+'</b>?'}}
+function llStart(mode){LL={tab:'practice',mode,i:0,res:[],q:null,done:false,pick:null,list:llPick(10)};LL.q=llQ(LL.list[0],mode);renderLl()}
+function llDots(){let s='';for(let i=0;i<10;i++)s+='<span class="'+(LL.res[i]===true?'ok':LL.res[i]===false?'ko':i===LL.i?'now':'')+'"></span>';return '<div class="dots" aria-label="Pregunta '+(LL.i+1)+' de 10">'+s+'</div>'}
+function llTabs(){return '<div class="chips" role="group"><button class="chip" data-llt="study" aria-pressed="'+(LL.tab==='study')+'">Estudia</button><button class="chip" data-llt="practice" aria-pressed="'+(LL.tab==='practice')+'">Practica</button><span style="align-self:center;margin-left:auto;font-weight:800;background:var(--sun);color:var(--sunink);border-radius:999px;padding:8px 16px">Nivell 1</span></div>'}
+function renderLl(){const box=$('#llBox');let h='<h2>Llista</h2><p class="muted" style="margin:0 0 10px">Verbs irregulars de la llista de l\'escola: forma base i past simple.</p>'+llTabs();
+ if(LL.tab==='study'){h+='<div class="stagebar" style="margin:12px 0"><button class="btn alt" data-readall="llista">Llegeix-ho tot</button></div><div id="llList">'+LLN[LLV].g.map(g=>'<div class="card llg"><h3>'+esc(g.n)+'</h3><p class="tip">'+esc(g.tip)+'</p>'+g.v.map(([b,p])=>'<div class="llr" data-rs="'+esc(b+', '+llAcc(p).join(', '))+'"><span class="b">'+esc(b)+'</span><span class="ar">→</span><span class="p">'+esc(p)+'</span><button data-say="'+esc(b+', '+llAcc(p).join(', '))+'" aria-label="Escolta '+esc(b)+'">'+SPK+'</button></div>').join('')+'</div>').join('')+'</div>';box.innerHTML=h;return}
+ if(!LL.mode){const S=ST.ll||{},n=Object.keys(S).length;h+='<p style="margin:14px 0 8px">Rondes de 10 verbs de la llista. Cada encert val una estrella ★ i els que falles tornen més sovint.</p><div class="stagebar"><button class="btn" data-llm="tria">Tria</button><button class="btn" data-llm="escriu">Escriu</button><button class="btn" data-llm="targetes">Targetes</button><button class="btn" data-llm="grup">Quin grup és?</button></div><div class="card" style="margin-top:18px"><h3>Com vas</h3>'+llStats()+'</div>';box.innerHTML=h;return}
+ if(LL.i>=10){const n=LL.res.filter(Boolean).length;h+='<div class="card" style="text-align:center;margin-top:14px"><div class="big">'+n+' / 10</div><p class="mn" style="margin-top:10px">'+(n>=9?'Fantàstic! Ho tens per la mà.':n>=6?'Molt bé! Una mica més i serà perfecte.':'Bon començament. Repassa els grups i torna-hi!')+'</p><div class="stagebar" style="justify-content:center"><button class="btn" data-llm="'+LL.mode+'">Una altra ronda</button><button class="btn alt" data-llm="">Canvia de mode</button><button class="btn alt" data-llt="study">Repassa els grups</button></div></div>';box.innerHTML=h;return}
+ const q=LL.q;h+='<div class="exhead" style="margin-top:14px">'+llDots()+'</div><p class="ask">'+q.ask+'</p>';
+ if(q.mode==='targetes')h+='<div class="llfc" id="llFc"><div><div class="w">'+esc(q.v.b)+'</div><div class="w2" id="llRev" hidden>'+esc(q.v.p)+'</div></div></div><div class="stagebar" id="llAct"><button class="btn" data-llflip>Gira i comprova</button></div>';
+ else if(q.mode==='escriu')h+='<div class="stagebar"><input class="llin" id="llIn" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="El past simple"><button class="btn" data-llchk>Comprova</button></div>';
+ else h+='<div class="opts">'+q.opts.map(o=>'<button class="opt" data-llo="'+esc(o)+'">'+esc(o)+'</button>').join('')+'</div>';
+ h+='<div id="llFb"></div>';box.innerHTML=h;if(LL.done)llFb(LL.res[LL.i]);else if(q.mode==='escriu'){const i=$('#llIn');if(i&&!RM)setTimeout(()=>i.focus(),50)}}
+function llStats(){const S=ST.ll||{},a=llAll();const rows=a.filter(x=>S[x.b]).sort((x,y)=>(S[y.b].n-S[y.b].ok)-(S[x.b].n-S[x.b].ok)).slice(0,8);if(!rows.length)return '<p class="muted">Encara no has practicat. Comença una ronda!</p>';
+ return rows.map(x=>{const z=S[x.b],pc=Math.round(100*z.ok/z.n);return '<div style="display:flex;gap:10px;align-items:center;margin:4px 0"><b style="flex:1">'+esc(x.b)+' → '+esc(x.p)+'</b><span class="meter" style="flex:1"><i style="width:'+pc+'%"></i></span><span style="width:44px;text-align:right">'+pc+'%</span></div>'}).join('')+'<p class="muted" style="margin-top:6px">Els verbs que més falles, primer.</p>'}
+function llAnswer(right,shown){if(LL.done)return;LL.done=true;LL.res[LL.i]=right;ST.ll=ST.ll||{};const z=ST.ll[LL.q.v.b]||(ST.ll[LL.q.v.b]={ok:0,n:0});z.n++;if(right){z.ok++;ST.stars++}save();$('#starN').textContent=ST.stars;LL.shown=shown;llFb(right)}
+function llFb(right){const q=LL.q,g=llGrp(q.v.g),sol=q.v.b+' → '+q.v.p;
+ $('#llFb').innerHTML='<div class="fb '+(right?'ok':'ko')+'"><b>'+(right?'Molt bé! ★':'Gairebé! La resposta correcta és:')+'</b>'+(right?'':'<p>'+esc(q.mode==='grup'?q.ok:sol)+'</p>')+'<p style="margin:6px 0 0">'+esc(q.mode==='grup'||right?sol+' · '+g.n+': '+g.tip:g.n+': '+g.tip)+'</p></div><div class="stagebar"><button class="btn" id="llNext">Següent</button><button class="btn alt" data-say="'+esc(q.v.b+', '+llAcc(q.v.p).join(', '))+'">'+SPK+' Escolta</button></div>';
+ const a=$('#llAct');if(a)a.hidden=true;const inp=$('#llIn');if(inp){inp.disabled=true;if(LL.shown!=null)inp.value=LL.shown}
+ document.querySelectorAll('[data-llo]').forEach(b=>{b.disabled=true;b.classList.remove('right','wrong');if(b.dataset.llo===q.ok)b.classList.add('right');else if(b.dataset.llo===LL.pick)b.classList.add('wrong')});const nb=$('#llNext');if(nb)nb.focus()}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.llt){LL.tab=t.dataset.llt;if(LL.tab==='practice'&&LL.i>=10)LL.mode=null;renderLl();return}
+ if(t.dataset.llm!==undefined){if(t.dataset.llm===''){LL.mode=null;LL.tab='practice';renderLl()}else llStart(t.dataset.llm);return}
+ if(t.dataset.llo!==undefined&&!LL.done){LL.pick=t.dataset.llo;llAnswer(t.dataset.llo===LL.q.ok,null);return}
+ if(t.dataset.llflip!==undefined){$('#llRev').hidden=false;const q=LL.q;$('#llAct').innerHTML='<button class="btn" data-llk="1">Ho sabia</button><button class="btn alt" data-llk="0">Encara no</button><button class="btn alt" data-say="'+esc(q.v.b+', '+llAcc(q.v.p).join(', '))+'">'+SPK+' Escolta</button>';return}
+ if(t.dataset.llk!==undefined&&!LL.done){llAnswer(t.dataset.llk==='1',null);return}
+ if(t.dataset.llchk!==undefined&&!LL.done){const v=($('#llIn').value||'').trim().toLowerCase();if(!v){toast('Escriu el past simple.');return}llAnswer(llAcc(LL.q.v.p).includes(v),v);return}
+ if(t.id==='llNext'){LL.i++;LL.done=false;LL.pick=LL.shown=null;if(LL.i<10)LL.q=llQ(LL.list[LL.i],LL.mode);renderLl();return}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='llIn'&&!LL.done){const v=e.target.value.trim().toLowerCase();if(!v)return;llAnswer(llAcc(LL.q.v.p).includes(v),v)}});
+
+const VIEWS=['frases','conjuga','exercicis','verbs','trucs','llista','opcions'];
 const curV=()=>VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'frases';
 function route(){const v=curV();RSEL=null;RTAP=null;stopRead();
  VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);
  document.querySelectorAll('nav a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- if(v==='frases')renderFrases();if(v==='conjuga')renderConj();if(v==='exercicis')renderEx();if(v==='verbs')renderVerbs();if(v==='trucs')renderTips();if(v==='opcions')renderOpts();
+ if(v==='frases')renderFrases();if(v==='conjuga')renderConj();if(v==='exercicis')renderEx();if(v==='verbs')renderVerbs();if(v==='trucs')renderTips();if(v==='llista')renderLl();if(v==='opcions')renderOpts();
  scrollTo(0,0)}
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{
@@ -957,7 +1024,7 @@ document.addEventListener('click',e=>{
  if(t.dataset.align!==undefined){O.align=!O.align;save();if(curV()==='conjuga')renderConj();else renderFrases();return}
  if(t.dataset.contr!==undefined){O.contr=!O.contr;save();const v=curV();if(v==='frases')renderFrases();else if(v==='conjuga')renderConj();else if(v==='exercicis'){if(EX&&EX.q&&EX.i<10)EX.q=makeQ(EX.only,EX.q.seed);renderEx()}syncSw();return}
  if(t.dataset.time!==undefined){O.time=!O.time;save();renderFrases();return}
- if(t.dataset.readall){readAll($({tbl:'#tbl',conj:'#conjList',verbs:'#verbList'}[t.dataset.readall]),t);return}
+ if(t.dataset.readall){readAll($({tbl:'#tbl',conj:'#conjList',verbs:'#verbList',llista:'#llList'}[t.dataset.readall]),t);return}
  if(t.dataset.sort){VS=t.dataset.sort;renderVerbs();return}
  if(t.dataset.grp){VG=t.dataset.grp;renderVerbs();return}
  if(t.dataset.t){B.t=t.dataset.t;renderFrases();autoStage();return}
@@ -1028,11 +1095,13 @@ function closeSheet(){$('#ov').hidden=true}
 function installHelp(){
  if(DEFER){DEFER.prompt();DEFER.userChoice.finally(()=>{DEFER=null;instUI()});return}
  sheet('Instal·la guaitaAngles',(IOS?'<h3>A l\'iPad (Safari)</h3><ol><li>Toca el botó <span class="shot">Comparteix</span> (el quadrat amb una fletxa cap amunt, a dalt a la dreta).</li><li>Baixa i toca <span class="shot">Afegeix a la pantalla d\'inici</span>.</li><li>Toca <span class="shot">Afegeix</span>. Ja tens la icona dels quatre quadrats.</li></ol><p class="muted">Només Safari ho permet. Si l\'has obert amb un altre navegador, copia l\'adreça i obre-la a Safari.</p>':'<h3>Al navegador</h3><ul><li><b>Chrome o Edge:</b> menú ⋮ → «Instal·la l\'app» o «Afegeix a la pantalla d\'inici».</li><li><b>Safari (Mac):</b> menú Arxiu → «Afegeix al Dock».</li></ul>')+'<p>Un cop instal·lada, s\'obre a pantalla completa i funciona <b>sense connexió</b>.</p>')}
+
 function appHelp(){
  sheet('Com es fa servir',`<h3>Frases</h3><ul><li>Tria el <b>temps verbal</b> a dalt i la <b>forma</b>: Positive, Negative, Question o Short answer.</li><li>Cada color és una peça: blau subjecte, taronja auxiliar, vermell <i>not</i>, verd verb, lila la resta.</li><li>«Una altra frase» canvia la persona i el verb; «Escolta» la llegeix en veu alta.</li><li><b>Formes</b>: canvia entre <i>do not</i> i <i>don't</i>. <b>Paraules de temps</b>: mostra o amaga <i>every day</i>, <i>yesterday</i>…</li><li>To be, Have got i To be (past) són «verbs especials»: van sols, no fan servir el verb triat.</li></ul>
  <h3>Conjuga</h3><ul><li>Tria un verb i veuràs totes les persones de cada temps. «Llegeix-ho tot» el llegeix fila a fila.</li><li><b>Alinea</b> (Frase | Verb): amb «Verb» el pronom queda en una columna fixa i el verb comença sempre al mateix lloc. També és a la taula de Frases.</li></ul>
  <h3>Exercicis</h3><ul><li>Rondes de 10 preguntes. Cada encert val una estrella ★.</li><li>Pots triar els tipus d'exercici a Opcions.</li></ul>
  <h3>Verbs</h3><ul><li>Irregulars: agrupa per patró o no, i ordena per més freqüents, A–Z o els que fallo més. El cercador entén anglès i català.</li><li>Lectura: selecciona un text o toca un verb i prem «Des d'aquí»; també pots pausar, saltar i aturar.</li><li>Toca una forma per escoltar-la. Un avís vermell indica que s'escriu igual però sona diferent.</li></ul>
+ <h3>Llista</h3><ul><li>Els verbs irregulars de la llista de l'escola (nivell 1), només amb la forma base i el past simple, agrupats pel que tenen en comú.</li><li><b>Estudia</b>: mira els grups, escolta cada verb i llegeix els trucs. <b>Practica</b>: targetes, tria, escriu o endevina el grup. Els que falles tornen més sovint.</li></ul>
  <h3>Botó CA</h3><ul><li>Mantén-lo <b>premut</b> per veure la traducció literal en català. En deixar-lo, s'amaga.</li></ul>
  <h3>Opcions</h3><ul><li>Activa els temps verbals que ja treballeu (nivells 1, 2 i 3), la fonètica, la veu lenta i la lectura automàtica.</li></ul>
  <div class="stagebar"><a class="btn alt" href="HLP%20guaitaAngles-ajuda.html" target="_blank" rel="noopener" style="text-decoration:none">Ajuda completa</a></div>`)}
@@ -1045,7 +1114,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
 $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeSheet()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ov').hidden)closeSheet()});
 instUI();
-window.__GA={gen,contract,text,words,third,ingF,pastF,TB,V,makeQ,O,tr,IRRL,catPh,grp,get EX(){return EX},get ST(){return ST},startRound};
+window.__GA={gen,contract,text,words,third,ingF,pastF,TB,V,makeQ,O,tr,IRRL,catPh,grp,get EX(){return EX},get LL(){return LL},get LLG(){return LLG},get ST(){return ST},startRound};
 }
 </script>
 </body>
